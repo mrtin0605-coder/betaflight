@@ -2629,7 +2629,19 @@ bool osdDrawNextActiveElement(displayPort_t *osdDisplayPort)
         return false;
     }
 
+    // Маска экрана: заливаем чёрным символом '#' всё, кроме окна 6x4 по центру (PAL 30x16), в OSD Profile 1
+    if (activeElementNumber == 0 && !backgroundRendered && getCurrentOsdProfileIndex() == 0) {
+        for (uint8_t y = 0; y < 16; y++) {
+            for (uint8_t x = 0; x < 30; x++) {
+                if (x < 12 || x > 17 || y < 6 || y > 9) {
+                    displayWriteChar(osdDisplayPort, x, y, '#');
+                }
+            }
+        }
+    }
+
     uint8_t item = activeOsdElementArray[activeElementNumber];
+
 
     if (!backgroundLayerSupported && osdElementBackgroundFunction[item] && !backgroundRendered) {
         // If the background layer isn't supported then we
